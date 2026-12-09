@@ -80,7 +80,7 @@ export const experience: ExperienceEntry[] = [
     points: ["Full-time software engineering."],
   },
   {
-    role: "AI Trainee",
+    role: "Trainee Software Engineer (AI)",
     org: "BJIT",
     period: "Jul 2026 – Present",
     points: [

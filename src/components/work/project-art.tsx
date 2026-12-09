@@ -19,7 +19,6 @@ export function ProjectArt({
   sizes,
   eager = false,
   priority = false,
-  framed = false,
 }: {
   project: Project;
   sizes: string;
@@ -27,35 +26,26 @@ export function ProjectArt({
   eager?: boolean;
   /** Also fetch at high priority: only for the hero image of a page. */
   priority?: boolean;
-  /** Leave room for the corner label so it does not sit on the artwork. */
-  framed?: boolean;
 }) {
   if (project.cover) {
     return (
-      <div className={framed ? "absolute inset-x-3 top-14 bottom-3" : "absolute inset-0"}>
-        <Image
-          src={project.cover.src}
-          alt={project.cover.alt}
-          fill
-          sizes={sizes}
-          quality={90}
-          loading={eager ? "eager" : undefined}
-          fetchPriority={priority ? "high" : undefined}
-          className="object-contain object-center"
-        />
-      </div>
+      <Image
+        src={project.cover.src}
+        alt={project.cover.alt}
+        fill
+        sizes={sizes}
+        loading={eager ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
+        className="object-cover object-left-top"
+      />
     );
   }
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_65%_35%,rgb(130_157_255/0.09),transparent_70%),linear-gradient(160deg,var(--color-graphite),var(--color-void))]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] bg-size-[42px_42px] opacity-70 [mask-image:radial-gradient(75%_75%_at_50%_46%,#000_15%,transparent_78%)]"
-      />
+    <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(70%_60%_at_65%_35%,rgb(130_157_255/0.09),transparent_70%),linear-gradient(160deg,var(--color-graphite),var(--color-void))]">
       <Illustration
         name={project.illustration}
         title={`Illustration of ${project.name}${project.confidential ? " — abstract; the product itself is confidential" : ""}`}
-        className={framed ? "absolute inset-x-1 top-12 bottom-1" : "absolute inset-0 size-full"}
+        className="size-full p-[6%]"
       />
     </div>
   );

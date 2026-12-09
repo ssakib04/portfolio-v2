@@ -44,13 +44,13 @@ function Box({
         rx={10}
         fill="#11141a"
         stroke={accent ? ELECTRIC : SILVER}
-        strokeOpacity={accent ? 0.75 : 0.28}
+        strokeOpacity={accent ? 0.6 : 0.16}
       />
-      <text x={x + 14} y={sub ? y + 28 : y + h * 0.62} fill={SILVER} fontSize={sub ? 16 : 18} style={MONO} letterSpacing="0.03em">
+      <text x={x + 14} y={y + 24} fill={SILVER} fontSize={13} style={MONO} letterSpacing="0.06em">
         {label}
       </text>
       {sub && (
-        <text x={x + 14} y={y + 46} fill={MIST} fontSize={12} style={MONO} letterSpacing="0.02em">
+        <text x={x + 14} y={y + 42} fill={MIST} fontSize={11} style={MONO} letterSpacing="0.04em">
           {sub}
         </text>
       )}
@@ -95,7 +95,7 @@ function Sift() {
       {[0, 1, 2].map((i) => (
         <Flow key={i} d={`M ${190 + i * 192} 250 H ${222 + i * 192}`} accent={i === 1} />
       ))}
-      <text x={30} y={380} fill={MIST} fontSize={16} style={MONO} letterSpacing="0.14em">
+      <text x={30} y={380} fill={MIST} fontSize={11} style={MONO} letterSpacing="0.14em">
         BACKEND · FRONTEND · SERVICES — DOCKER COMPOSE
       </text>
     </>
@@ -148,14 +148,14 @@ function LangWorks() {
       <Flow d="M 174 240 H 222" />
       <Flow d="M 382 228 H 452" accent />
       <Flow d="M 452 252 H 382" />
-      <text x={398} y={212} fill={ELECTRIC} fontSize={16} style={MONO} letterSpacing="0.14em">
+      <text x={398} y={212} fill={ELECTRIC} fontSize={11} style={MONO} letterSpacing="0.14em">
         SSE
       </text>
       <Flow d="M 302 290 V 360" />
       {[0, 1, 2].map((i) => (
         <Flow key={i} d={`M 612 240 C 640 240 640 ${156 + i * 78} 664 ${156 + i * 78}`} />
       ))}
-      <text x={24} y={90} fill={MIST} fontSize={16} style={MONO} letterSpacing="0.14em">
+      <text x={24} y={90} fill={MIST} fontSize={11} style={MONO} letterSpacing="0.14em">
         WORKFLOWS — TOOL CALLING · ROUTING · PARALLEL · MEMORY
       </text>
     </>
@@ -171,7 +171,7 @@ function PdfQa() {
         {Array.from({ length: 13 }, (_, i) => (
           <rect key={i} x={84} y={140 + i * 20} width={i % 4 === 3 ? 110 : 170} height={6} rx={3} fill={i === 5 || i === 6 ? ELECTRIC : SILVER} fillOpacity={i === 5 || i === 6 ? 0.55 : 0.12} />
         ))}
-        <text x={84} y={112} fill={SILVER} fontSize={16} style={MONO}>
+        <text x={84} y={112} fill={SILVER} fontSize={13} style={MONO}>
           document.pdf
         </text>
       </g>
@@ -188,7 +188,7 @@ function PdfQa() {
       <Flow d="M 615 300 V 340" />
       <g>
         <rect x={520} y={90} width={200} height={56} rx={14} fill="none" stroke={SILVER} strokeOpacity={0.3} />
-        <text x={540} y={124} fill={SILVER} fontSize={16} style={MONO}>
+        <text x={540} y={124} fill={SILVER} fontSize={13} style={MONO}>
           question?
         </text>
       </g>
@@ -226,7 +226,7 @@ function Gesture() {
       {HAND.map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r={i % 4 === 0 && i > 0 ? 5 : 3.5} fill={i % 4 === 0 && i > 0 ? ELECTRIC : SILVER} className={i === 8 ? "illo-pulse" : undefined} />
       ))}
-      <text x={190} y={72} fill={MIST} fontSize={16} style={MONO} letterSpacing="0.14em">
+      <text x={190} y={72} fill={MIST} fontSize={11} style={MONO} letterSpacing="0.14em">
         MEDIAPIPE · HAND LANDMARKS
       </text>
     </>
@@ -294,7 +294,7 @@ const ILLUSTRATIONS: Record<IllustrationName, () => ReactNode> = {
 export function Illustration({ name, className, title }: { name: IllustrationName; className?: string; title: string }) {
   const Art = ILLUSTRATIONS[name];
   return (
-    <svg viewBox="0 0 800 500" role="img" aria-label={title} className={className} preserveAspectRatio="xMidYMid meet" textRendering="geometricPrecision">
+    <svg viewBox="0 0 800 500" role="img" aria-label={title} className={className} preserveAspectRatio="xMidYMid meet">
       <Art />
     </svg>
   );
