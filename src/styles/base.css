@@ -1,0 +1,352 @@
+/*
+ * Base layer & typographic foundations
+ * ----------------------------------------------------------------------------
+ * Global element defaults plus a small set of reusable typographic utilities.
+ */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
+    font-feature-settings: "ss01", "cv11";
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /*
+   * Choreographed elements start hidden when scripting is enabled, so the
+   * intro can reveal them without a flash. The delayed animation is a
+   * failsafe: content always appears even if the choreography never runs.
+   */
+  @media (scripting: enabled) {
+    [data-reveal] {
+      visibility: hidden;
+      animation: reveal-failsafe 0s 4s forwards;
+    }
+  }
+
+  @keyframes reveal-failsafe {
+    to {
+      visibility: visible;
+    }
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Typographic utilities ─────────────────────────────────────────────── */
+
+/* Small, spaced, monospaced label: section markers, metadata, indices. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
+}
+
+/* Brushed-silver fill for large display type. */
+@utility text-silver {
+  background-image: linear-gradient(
+    180deg,
+    #f4f6fa 0%,
+    var(--color-silver) 42%,
+    #a9b0bd 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tabular numerals for counters, timecodes and indices. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Horizontal page gutter that scales with the viewport. */
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+
+/* SplitText line masks: room for descenders (the j in Kaji) inside the clip. */
+.hero-line-mask,
+.reveal-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* ── Illustration motion: quiet, continuous, and off under reduced motion ── */
+.illo-flow {
+  stroke-dasharray: 3 11;
+  animation: illo-flow 2.6s linear infinite;
+}
+.illo-scan {
+  animation: illo-scan 7s var(--ease-in-out-quart) infinite alternate;
+}
+.illo-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: illo-pulse 2.4s var(--ease-in-out-quart) infinite;
+}
+.illo-draw {
+  stroke-dasharray: 1;
+  animation: illo-draw 3.2s var(--ease-out-expo) both;
+}
+@keyframes illo-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes illo-scan {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 680px 0;
+  }
+}
+@keyframes illo-pulse {
+  50% {
+    scale: 1.8;
+    opacity: 0.6;
+  }
+}
+@keyframes illo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+/* ── Hero signal field: a faint dot grid with light and pulses moving through it.
+   CSS only, and only transform/opacity animate (no canvas, no filters). ─── */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 62% 72% at 24% 42%, #000 25%, transparent 78%);
+}
+.hero-field-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at center, rgb(221 225 232 / 0.2) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+}
+.hero-field-glow {
+  position: absolute;
+  top: 4%;
+  left: -14rem;
+  width: 48rem;
+  height: 48rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(130 157 255 / 0.11), transparent 62%);
+  animation: field-drift 26s var(--ease-in-out-quart) infinite alternate;
+}
+.hero-field-pulse {
+  position: absolute;
+  left: 0;
+  width: 9rem;
+  height: 1px;
+  margin-top: -0.5px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(130 157 255 / 0.6), transparent);
+  animation: field-pulse-x var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+.hero-field-pulse[data-axis="y"] {
+  top: 0;
+  width: 1px;
+  height: 9rem;
+  margin: 0 0 0 -0.5px;
+  background: linear-gradient(180deg, transparent, rgb(130 157 255 / 0.5), transparent);
+  animation-name: field-pulse-y;
+}
+.hero-field-node {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: var(--color-electric);
+  opacity: 0;
+  animation: field-node 7s var(--ease-in-out-quart) var(--delay, 0s) infinite;
+}
+@keyframes field-drift {
+  to {
+    translate: 22rem 9rem;
+  }
+}
+@keyframes field-pulse-x {
+  0% {
+    translate: -10rem 0;
+    opacity: 0;
+  }
+  12%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    translate: 62vw 0;
+    opacity: 0;
+  }
+}
+@keyframes field-pulse-y {
+  0% {
+    translate: 0 -10rem;
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 100svh;
+    opacity: 0;
+  }
+}
+@keyframes field-node {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+  45% {
+    opacity: 0.9;
+    scale: 1.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-field-glow,
+  .hero-field-node {
+    animation: none;
+  }
+  .hero-field-pulse {
+    display: none;
+  }
+}
+
+/* The Ask launcher's beacon: a slow ring that fades out from the dot. */
+.ask-ping {
+  animation: ask-ping 2.8s var(--ease-out-quart) infinite;
+}
+@keyframes ask-ping {
+  0% {
+    scale: 1;
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-ping,
+  .illo-flow,
+  .illo-scan,
+  .illo-pulse,
+  .illo-draw {
+    animation: none;
+  }
+}
+
+/* ── View transitions: titles and plates morph between rooms ─────────── */
+::view-transition-group(.morph) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: morph-soften;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-in-out-quart);
+}
+@keyframes morph-soften {
+  35% {
+    filter: blur(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ── Prologue: only with scripting, never under reduced motion ───────── */
+.prologue {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .prologue {
+    display: flex;
+    /* Failsafe: never covers the page for longer than this. */
+    animation: prologue-failsafe 0s 5s forwards;
+  }
+}
+@keyframes prologue-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

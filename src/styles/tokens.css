@@ -1,0 +1,199 @@
+/*
+ * Design tokens
+ * ----------------------------------------------------------------------------
+ * The single source of truth for colour, type, space and motion.
+ * Every token declared inside `@theme` becomes a Tailwind utility
+ * (e.g. --color-fg -> `text-fg`, --text-display -> `text-display`).
+ *
+ * Tailwind's default colour palette is cleared on purpose: the identity is
+ * deliberately restrained, so only the colours below exist.
+ */
+
+@theme {
+  /* ── Colour primitives ─────────────────────────────────────────────── */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Brand palette */
+  --color-void: #08090c;
+  --color-obsidian: #11141a;
+  --color-graphite: #1b2029;
+  --color-silver: #dde1e8;
+  --color-mist: #858d9c;
+  --color-electric: #829dff;
+
+  /* ── Typography ────────────────────────────────────────────────────── */
+  /* Font families are bound in `@theme inline` below (next/font variables). */
+
+  /* Fluid type scale: min @ 360px viewport → max @ ~1600px viewport */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.14em;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.01em;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: -0.005em;
+
+  --text-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.012em;
+
+  --text-title: clamp(1.5rem, 1.25rem + 1.1vw, 2.375rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.022em;
+
+  --text-headline: clamp(2.25rem, 1.6rem + 2.9vw, 4.75rem);
+  --text-headline--line-height: 1.02;
+  --text-headline--letter-spacing: -0.035em;
+
+  --text-display: clamp(3rem, 1.7rem + 5.8vw, 9rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.045em;
+
+  --text-colossal: clamp(4rem, 1.2rem + 12.5vw, 16rem);
+  --text-colossal--line-height: 0.86;
+  --text-colossal--letter-spacing: -0.055em;
+
+  --tracking-tightest: -0.055em;
+  --tracking-tighter: -0.035em;
+  --tracking-tight: -0.018em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.14em;
+  --tracking-widest: 0.28em;
+
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+  --container-prose: 40rem;
+  --container-content: 76rem;
+  --container-stage: 100rem;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 24px;
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  /* Mirrored in src/lib/motion.ts for GSAP / JS-driven animation. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-stage-in: stage-in 1.8s var(--ease-out-expo) both;
+
+  --animate-scroll-cue: scroll-cue 2.8s var(--ease-in-out-quart) infinite;
+
+  @keyframes scroll-cue {
+    0% {
+      translate: -101% 0;
+    }
+    45%,
+    55% {
+      translate: 0 0;
+    }
+    100% {
+      translate: 101% 0;
+    }
+  }
+
+  --animate-caret: caret 1.05s steps(1, end) infinite;
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  --animate-chapter-in: chapter-in 0.9s var(--ease-out-expo) both;
+
+  --animate-rise: rise 1.2s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  @keyframes chapter-in {
+    from {
+      opacity: 0;
+      translate: 0 70%;
+    }
+  }
+
+  @keyframes stage-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}
+
+/* Wide (landscape) compositions vs. tall (portrait) ones. */
+@custom-variant wide (@media (min-aspect-ratio: 11/10));
+
+/* Semantic tokens: reference these in components, not the primitives. */
+@theme inline {
+  --color-bg: var(--color-void);
+  --color-surface: var(--color-obsidian);
+  --color-surface-strong: var(--color-graphite);
+
+  --color-fg: var(--color-silver);
+  --color-fg-muted: var(--color-mist);
+  --color-fg-subtle: rgb(133 141 156 / 0.62);
+
+  --color-line: rgb(221 225 232 / 0.08);
+  --color-line-strong: rgb(221 225 232 / 0.16);
+
+  --color-accent: var(--color-electric);
+  --color-accent-glow: rgb(130 157 255 / 0.35);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Non-utility tokens: durations, layout rhythm and stacking layers. */
+:root {
+  --duration-instant: 120ms;
+  --duration-fast: 240ms;
+  --duration-base: 480ms;
+  --duration-slow: 900ms;
+  --duration-cinematic: 1600ms;
+
+  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 3.5rem);
+  --header-height: 4.5rem;
+  --section-space: clamp(6rem, 3rem + 12vw, 14rem);
+
+  /* Stacking: the 3D stage sits beneath content; chrome floats above. */
+  --z-stage: 0;
+  --z-content: 10;
+  --z-chrome: 50;
+  --z-overlay: 80;
+  --z-cursor: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-cinematic: 0ms;
+  }
+}
