@@ -82,7 +82,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Trainee Software Engineer (AI)",
     org: "BJIT",
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 – Oct 2026",
     points: [
       "Building applied AI in a professional engineering team: custom MCP server/client, Streamlit apps and multi-step LLM agent workflows.",
       "Collaborating through Git, technical discussions and code reviews, growing fast on production-minded practices.",
