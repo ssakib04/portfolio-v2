@@ -40,8 +40,8 @@ export function WorkSection() {
           const inner = plate.querySelector("[data-plate-inner]");
           gsap.fromTo(
             inner,
-            { yPercent: -4, scale: 1.09 },
-            { yPercent: 4, scale: 1.09, ease: "none", scrollTrigger: { trigger: plate, scrub: true } },
+            { yPercent: -2, scale: 1.03 },
+            { yPercent: 2, scale: 1.03, ease: "none", scrollTrigger: { trigger: plate, scrub: true } },
           );
         });
       });
@@ -76,7 +76,7 @@ export function WorkSection() {
                   )}
                 >
                   <div data-plate-inner className="absolute inset-0 transition-[filter] duration-700 group-hover/plate:brightness-110">
-                    <ProjectArt project={project} sizes="(min-aspect-ratio: 11/10) 58vw, 92vw" eager={i === 0} />
+                    <ProjectArt project={project} sizes="(min-aspect-ratio: 11/10) 62vw, 100vw" eager={i === 0} framed />
                   </div>
                   <span className="eyebrow absolute top-4 left-4 rounded-full bg-bg/70 px-3 py-1.5 backdrop-blur">{artLabel(project)}</span>
                 </Link>

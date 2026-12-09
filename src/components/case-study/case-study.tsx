@@ -123,14 +123,8 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
       {/* ── Plate ─────────────────────────────────────────────────────── */}
       <figure className="px-gutter">
         <ViewTransition name={`plate-${project.slug}`} share="morph" default="none">
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-[14px] border border-line bg-surface",
-              !project.cover && "aspect-[16/10] wide:aspect-[16/8]",
-            )}
-            style={project.cover ? { aspectRatio: `${project.cover.width} / ${project.cover.height}` } : undefined}
-          >
-            <ProjectArt project={project} sizes="(min-width: 1536px) 1440px, 100vw" eager priority />
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-line bg-surface">
+            <ProjectArt project={project} sizes="100vw" eager priority />
           </div>
         </ViewTransition>
         <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-4">
