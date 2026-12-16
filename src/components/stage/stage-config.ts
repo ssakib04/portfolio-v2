@@ -19,8 +19,13 @@ export const HERO_SCULPTURE = { wideOffsetX: 0.2, wideHeight: 0.76, wideWidth: 0
  * camera's distance looks slightly larger than its flat projection). Returns
  * null for tall viewports, where the sculpture sits above the type.
  */
+/** Side-by-side sculpture layout. Matches the CSS `wide` variant (aspect and desktop width). */
+export function isWideLayout(width: number, height: number) {
+  return width >= 1024 && width / height >= WIDE_ASPECT;
+}
+
 export function heroSculptureCircle(width: number, height: number) {
-  if (width / height < WIDE_ASPECT) return null;
+  if (!isWideLayout(width, height)) return null;
   const halfFov = (STAGE_CAMERA.fov / 2) * (Math.PI / 180);
   const frameHeight = 2 * STAGE_CAMERA.z * Math.tan(halfFov);
   const frameWidth = frameHeight * (width / height);

@@ -96,7 +96,7 @@ export function SiteHeader() {
             event.preventDefault();
             scrollToTarget(0);
           }}
-          className="group pointer-events-auto font-display text-[0.9375rem] leading-snug font-semibold tracking-[-0.01em] text-fg"
+          className="group pointer-events-auto font-display text-[0.9375rem] leading-snug font-semibold tracking-[-0.01em] text-fg max-lg:-my-3 max-lg:-ml-2 max-lg:py-3 max-lg:pl-2"
         >
           <RollText>{site.name}</RollText>
         </Link>
@@ -134,7 +134,7 @@ export function SiteHeader() {
                     aria-current={
                       chapter === item.id && isHome ? "location" : undefined
                     }
-                    className="group eyebrow relative flex items-center gap-2 text-fg-muted transition-colors duration-300 hover:text-fg aria-[current=location]:text-fg"
+                    className="group eyebrow relative flex items-center gap-2 text-fg-muted transition-colors duration-300 hover:text-fg aria-[current=location]:text-fg max-lg:-my-3 max-lg:py-3"
                   >
                     <span
                       aria-hidden
@@ -155,7 +155,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="site-menu"
             onClick={() => setMenuOpen(true)}
-            className="group eyebrow flex items-center gap-3 text-fg md:hidden"
+            className="group eyebrow flex min-h-11 items-center gap-3 text-fg max-lg:-my-2 max-lg:-mr-2 max-lg:py-3 max-lg:pr-2 md:hidden"
           >
             <RollText>Menu</RollText>
             <span aria-hidden className="flex flex-col gap-[3px]">

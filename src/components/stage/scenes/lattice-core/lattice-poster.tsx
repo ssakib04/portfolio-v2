@@ -1,16 +1,72 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 
 import { projectLattice, pulseSegment } from "./lattice-projection";
 
 /**
- * A still rendering of the Lattice Core for phones, constrained devices and
- * WebGL failures. Drawn from the same lattice data as the 3D scene.
+ * On viewports under 1024px, seat the still inside the hero's reserved slot while
+ * that slot is on screen, so the lattice sits above the type instead of on it.
+ * At 1024px and up, inline styles stay unset and the wide/tall classes apply.
  */
+function useHeroSlotPlacement(poster: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = poster.current;
+    if (!el) return;
+
+    let frame = 0;
+    const place = () => {
+      if (window.innerWidth >= 1024) {
+        el.style.removeProperty("top");
+        el.style.removeProperty("left");
+        el.style.removeProperty("width");
+        return;
+      }
+      const slot = document.querySelector("[data-hero-stage-slot]");
+      const rect = slot?.getBoundingClientRect();
+      const inView = !!rect && rect.height > 48 && rect.bottom > 72 && rect.top < window.innerHeight * 0.92;
+      if (!inView || !rect) {
+        el.style.removeProperty("top");
+        el.style.removeProperty("left");
+        el.style.removeProperty("width");
+        return;
+      }
+      const size = Math.min(rect.width, rect.height, window.innerWidth - 28) * 0.94;
+      el.style.top = `${rect.top + rect.height / 2}px`;
+      el.style.left = `${rect.left + rect.width / 2}px`;
+      el.style.width = `${size}px`;
+    };
+
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(place);
+    };
+
+    schedule();
+    const slot = document.querySelector("[data-hero-stage-slot]");
+    const observer = new ResizeObserver(schedule);
+    if (slot) observer.observe(slot);
+    observer.observe(document.documentElement);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule);
+    };
+  }, [poster]);
+}
+
 export function LatticePoster() {
+  const poster = useRef<HTMLDivElement>(null);
   const { back, front, pulses, nodes } = useMemo(() => projectLattice("lite"), []);
+  useHeroSlotPlacement(poster);
 
   return (
-    <div className="absolute top-[37%] left-1/2 aspect-square w-[min(94vw,60svh)] -translate-1/2 animate-stage-in wide:top-1/2 wide:left-[70%] wide:w-[min(81svh,53vw)]">
+    <div
+      ref={poster}
+      data-lattice-poster
+      className="absolute top-[37%] left-1/2 aspect-square w-[min(94vw,60svh)] -translate-1/2 animate-stage-in wide:top-1/2 wide:left-[70%] wide:w-[min(81svh,53vw)]"
+    >
       <svg viewBox="-2.5 -2.5 5 5" className="size-full overflow-visible">
         <defs>
           <radialGradient id="lattice-core-fill" cx="0.4" cy="0.36" r="0.75">

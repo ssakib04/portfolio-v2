@@ -64,7 +64,7 @@ export function EngineeringSection() {
                     type="button"
                     {...activateProps(gid)}
                     className={cn(
-                      "flex items-baseline gap-4 text-left transition-opacity duration-500",
+                      "flex items-baseline gap-4 text-left transition-opacity duration-500 max-lg:min-h-11 max-lg:items-center max-lg:py-1",
                       state(gid) === "dim" && "opacity-35",
                     )}
                   >
@@ -81,7 +81,7 @@ export function EngineeringSection() {
                             type="button"
                             {...activateProps(sid)}
                             className={cn(
-                              "rounded-full border px-3 py-1 font-mono text-micro transition-[color,border-color,opacity] duration-300",
+                              "rounded-full border px-3 py-1 font-mono text-micro transition-[color,border-color,opacity] duration-300 max-lg:min-h-11 max-lg:px-3.5 max-lg:py-2",
                               s === "lit" ? "border-fg-muted text-fg" : "border-line text-fg-muted hover:text-fg",
                               s === "dim" && "opacity-35",
                               sid === active && "border-accent",
@@ -104,7 +104,7 @@ export function EngineeringSection() {
               {constellationProjects.map((project) => {
                 const s = state(project.id);
                 const chip = cn(
-                  "group inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-caption transition-[color,border-color,opacity] duration-300",
+                  "group inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-caption transition-[color,border-color,opacity] duration-300 max-lg:min-h-11 max-lg:py-2",
                   s === "lit" ? "border-accent/60 text-fg" : "border-line-strong text-fg-muted hover:text-fg",
                   s === "dim" && "opacity-35",
                 );
@@ -136,7 +136,7 @@ export function EngineeringSection() {
             still whole while the last projects are in view. */}
         <div className="sticky top-(--header-height) z-10 -mx-(--gutter) order-first self-start border-b border-line bg-surface/95 px-(--gutter) pb-3 backdrop-blur wide:static wide:order-none wide:col-span-7 wide:mx-0 wide:-mb-[calc(var(--section-space)*0.8)] wide:self-stretch wide:border-0 wide:bg-transparent wide:px-0 wide:pb-0 wide:backdrop-blur-none">
           <div className="wide:sticky wide:top-[calc(var(--header-height)+1rem)]">
-            <Constellation className="h-[36svh] w-full wide:h-[calc(100svh-var(--header-height)-6rem)]" />
+            <Constellation className="h-[36svh] w-full max-lg:h-[min(20svh,10.5rem)] wide:h-[calc(100svh-var(--header-height)-6rem)]" />
             <p aria-live="polite" className="mt-2 min-h-[2.6em] max-w-[56ch] font-mono text-micro text-fg-muted wide:mt-4 wide:min-h-[3em] wide:text-caption">
               {describe(active)}
             </p>

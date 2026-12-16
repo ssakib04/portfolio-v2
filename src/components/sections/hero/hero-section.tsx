@@ -119,7 +119,7 @@ export function HeroSection() {
 
   return (
     <section ref={section} id="opening" aria-label="Opening" className="relative h-[230svh]">
-      <div className="px-gutter sticky top-0 isolate flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-6 wide:pb-5">
+      <div className="pin-screen px-gutter sticky top-0 isolate flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-6 wide:pb-5">
         <HeroField />
         <div data-reveal data-hero-meta className="flex items-baseline justify-between border-t border-line pt-4">
           <p className="eyebrow">
@@ -130,6 +130,9 @@ export function HeroSection() {
             {chapterNumber("opening")} / {chapterTotal}
           </p>
         </div>
+
+        {/* Room for the Lattice still on small screens. Display:none from 1024px up, so the desktop flex layout is unchanged. */}
+        <div data-hero-stage-slot aria-hidden className="hidden min-h-32 w-full flex-1 max-lg:block" />
 
         <div data-hero-content className="flex flex-col gap-6 wide:gap-7">
           <div className="space-y-4">

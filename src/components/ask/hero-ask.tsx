@@ -134,7 +134,7 @@ export function HeroAsk({ className }: { className?: string }) {
           openAsk(input.current, value);
           setValue("");
         }}
-        className="group/ask relative flex h-14 items-center gap-3 rounded-[18px] border border-line-strong bg-surface/70 pr-2 pl-4 shadow-[0_24px_70px_-28px_rgb(0_0_0/0.9)] backdrop-blur-xl transition-[border-color,box-shadow] duration-500 ease-out-expo hover:border-fg/25 focus-within:border-fg/35 focus-within:shadow-[0_24px_70px_-28px_rgb(0_0_0/0.9),0_0_0_4px_rgb(130_157_255/0.08)]"
+        className="group/ask relative flex h-14 items-center gap-3 rounded-[18px] border border-line-strong bg-surface/70 pr-2 pl-4 shadow-[0_24px_70px_-28px_rgb(0_0_0/0.9)] backdrop-blur-xl transition-[border-color,box-shadow] duration-500 ease-out-expo hover:border-fg/25 focus-within:border-fg/35 focus-within:shadow-[0_24px_70px_-28px_rgb(0_0_0/0.9),0_0_0_4px_rgb(130_157_255/0.08)] max-lg:gap-2 max-lg:pl-3"
       >
         {/* A hairline of light along the top edge. */}
         <span aria-hidden className="pointer-events-none absolute inset-x-8 -top-px h-px bg-linear-to-r from-transparent via-accent/70 to-transparent" />
@@ -145,7 +145,7 @@ export function HeroAsk({ className }: { className?: string }) {
         {/* The tag that says what this is. It is also the input's visible label. */}
         <label
           htmlFor="hero-ask"
-          className="eyebrow flex shrink-0 cursor-text items-center gap-2 rounded-full border border-line bg-fg/[0.04] px-2.5 py-1 text-fg"
+          className="eyebrow flex shrink-0 cursor-text items-center gap-2 rounded-full border border-line bg-fg/[0.04] px-2.5 py-1 text-fg max-lg:gap-1.5 max-lg:px-2"
         >
           <span aria-hidden className="relative flex size-1.5">
             <span className="ask-ping absolute inset-0 rounded-full bg-accent" />
@@ -189,7 +189,7 @@ export function HeroAsk({ className }: { className?: string }) {
           type="submit"
           aria-label="Send question"
           onPointerEnter={preloadAsk}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-fg text-bg transition-transform duration-500 ease-out-expo hover:scale-105 focus-visible:scale-105"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-fg text-bg transition-transform duration-500 ease-out-expo hover:scale-105 focus-visible:scale-105 max-lg:size-11"
         >
           <Arrow direction="up" className="size-4" />
         </button>

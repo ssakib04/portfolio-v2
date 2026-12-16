@@ -51,7 +51,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
 
         <div className={cn("relative flex flex-col gap-8", centred && "items-center text-center", right && "wide:items-end wide:text-right")}>
           <p className="eyebrow numeric flex items-center gap-3 motion-safe:animate-rise" style={rise(80)}>
-            <Link href="/#work" className="group flex items-center gap-2 text-fg-muted hover:text-fg">
+            <Link href="/#work" className="group flex items-center gap-2 text-fg-muted hover:text-fg max-lg:min-h-11">
               <span className="rotate-180">
                 <Arrow />
               </span>
@@ -104,9 +104,9 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
               <ul className="space-y-1">
                 {project.links.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 text-fg">
-                      <RollText>{link.label.replace("github.com/", "")}</RollText>
-                      <Arrow direction="up-right" />
+                    <a href={link.href} target="_blank" rel="noreferrer" className="group inline-flex max-w-full items-center gap-2 text-fg max-lg:min-h-11">
+                      <RollText className="touch-wrap">{link.label.replace("github.com/", "")}</RollText>
+                      <Arrow direction="up-right" className="shrink-0" />
                     </a>
                   </li>
                 ))}
@@ -225,11 +225,11 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
               {String(projects.indexOf(next) + 1).padStart(2, "0")} / {total}
             </span>
           </span>
-          <span className="mt-8 flex items-end justify-between gap-6">
-            <span className="text-display max-w-[16ch] text-fg/60 transition-colors duration-700 ease-out-expo group-hover:text-fg">
+          <span className="mt-8 flex items-end justify-between gap-6 max-lg:gap-4">
+            <span className="text-display max-w-[16ch] text-fg/60 transition-colors duration-700 ease-out-expo group-hover:text-fg max-lg:max-w-full max-lg:min-w-0">
               {next.name}
             </span>
-            <span className="mb-[0.4em] text-headline text-fg-muted transition-[translate,color] duration-700 ease-out-expo group-hover:translate-x-2 group-hover:text-accent">
+            <span className="mb-[0.4em] shrink-0 text-headline text-fg-muted transition-[translate,color] duration-700 ease-out-expo group-hover:translate-x-2 group-hover:text-accent">
               <Arrow />
             </span>
           </span>
@@ -240,7 +240,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         <p className="eyebrow">
           © {site.year} {site.name}
         </p>
-        <a href={`mailto:${site.contact.email}`} className="group eyebrow text-fg-muted hover:text-fg">
+        <a href={`mailto:${site.contact.email}`} className="group eyebrow max-w-full text-fg-muted hover:text-fg max-lg:min-h-11 max-lg:inline-flex max-lg:items-center">
           <RollText>{site.contact.email}</RollText>
         </a>
         <BackToTop />
