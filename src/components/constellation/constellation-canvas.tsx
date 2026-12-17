@@ -220,11 +220,19 @@ function Driver({ visible, reducedMotion }: { visible: boolean; reducedMotion: b
   const setFrameloop = useThree((state) => state.setFrameloop);
   const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
-    setFrameloop(!visible ? "never" : reducedMotion ? "demand" : "always");
-    if (!visible) return;
-    invalidate();
+    const apply = () => {
+      const running = visible && !document.hidden;
+      setFrameloop(!running ? "never" : reducedMotion ? "demand" : "always");
+      if (running) invalidate();
+    };
+    apply();
+    document.addEventListener("visibilitychange", apply);
     // On-demand rendering still has to answer hover and focus.
-    return reducedMotion ? subscribe(() => invalidate()) : undefined;
+    const unsubscribe = reducedMotion ? subscribe(() => invalidate()) : undefined;
+    return () => {
+      document.removeEventListener("visibilitychange", apply);
+      unsubscribe?.();
+    };
   }, [visible, reducedMotion, setFrameloop, invalidate]);
   return null;
 }

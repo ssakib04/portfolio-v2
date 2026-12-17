@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { useExperience } from "@/components/experience/experience-provider";
 import { constellation } from "@/content/constellation";
@@ -22,7 +22,18 @@ export function Constellation({ className }: { className?: string }) {
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
-  const use3D = tier !== "static" && !failed;
+  // One WebGL context on a phone: the Lattice Core. The constellation stays the
+  // SVG drawing below the `md` breakpoint. Desktop (and the tablet layout) is unchanged.
+  const narrow = useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(max-width: 767px)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(max-width: 767px)").matches,
+    () => false,
+  );
+  const use3D = tier !== "static" && !failed && !narrow;
 
   useEffect(() => {
     const el = box.current;

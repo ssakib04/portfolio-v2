@@ -8,6 +8,9 @@
 /** Homepage scenes the stage performs in. Opaque scenes simply cover it. */
 export type StageScene = "hero" | "philosophy" | "contact";
 
+/** Where a phone slot wants the sculpture, in CSS pixels. Null on desktop. */
+export type StageSlot = { cx: number; cy: number; size: number };
+
 export const stageState = {
   /** 0 → 1 across the opening scene's pinned range: the sculpture opens. */
   heroProgress: 0,
@@ -20,6 +23,9 @@ export const stageState = {
   /** Normalised pointer, -1 → 1 on both axes (y up). */
   pointerX: 0,
   pointerY: 0,
+  /** Phone hero / contact slots. Desktop leaves these null so placement is unchanged. */
+  heroSlot: null as StageSlot | null,
+  contactSlot: null as StageSlot | null,
 };
 
 /** Scroll windows (0–1 of the pinned philosophy range) in which each principle holds the stage. */

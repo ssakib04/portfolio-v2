@@ -203,9 +203,10 @@ export function ContactSection() {
 
   return (
     <section ref={section} id="contact" aria-label="Contact" className="relative h-[170svh]">
-      <div className="pin-screen px-gutter sticky top-0 flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-8 max-lg:pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <div className="pin-screen px-gutter sticky top-0 flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-8 max-lg:justify-start max-lg:pb-[max(2rem,env(safe-area-inset-bottom))]">
         <ChapterHeading id="contact" label="Contact" />
-        <div className="space-y-10">
+        <div data-contact-stage-slot aria-hidden className="hidden w-full shrink-0 max-lg:mt-3 max-lg:block max-lg:h-[min(24svh,13rem)]" />
+        <div className="space-y-10 max-lg:mt-8">
           <Reveal as="h2" className="text-display max-w-[13ch] text-silver">
             Let&rsquo;s build something that <span className="font-serif text-fg italic">matters.</span>
           </Reveal>
@@ -224,7 +225,7 @@ export function ContactSection() {
             ))}
           </ul>
         </div>
-        <div data-launcher-clear className="flex items-center justify-between border-t border-line pt-4">
+        <div data-launcher-clear className="flex items-center justify-between border-t border-line pt-4 max-lg:mt-auto">
           <p className="eyebrow">
             © {site.year} {site.name}
           </p>
