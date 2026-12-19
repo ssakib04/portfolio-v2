@@ -33,6 +33,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: site.themeColor,
   colorScheme: "dark",
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

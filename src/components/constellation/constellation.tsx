@@ -22,6 +22,8 @@ export function Constellation({ className }: { className?: string }) {
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Phones get the same drifting, tappable constellation as desktop. The Lattice
+  // Core pauses while this section is on screen, so the two WebGL views do not run together.
   const use3D = tier !== "static" && !failed;
 
   useEffect(() => {
@@ -56,7 +58,7 @@ export function Constellation({ className }: { className?: string }) {
                 <span
                   className={cn(
                     "block -translate-x-1/2 translate-y-3 whitespace-nowrap",
-                    n.kind === "group" && "eyebrow text-fg",
+                    n.kind === "group" && "eyebrow text-fg max-lg:text-[0.625rem] max-lg:tracking-wide",
                     n.kind === "project" && "text-caption text-fg",
                     n.kind === "skill" && "font-mono text-micro text-fg-muted",
                   )}

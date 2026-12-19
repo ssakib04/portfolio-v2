@@ -63,7 +63,7 @@ export function PlaygroundButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "rounded-full border px-4 py-2 text-caption transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-35",
+        "rounded-full border px-4 py-2 text-caption transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-35 max-lg:min-h-11",
         primary ? "border-accent/50 text-fg hover:border-accent" : "border-line-strong text-fg-muted hover:border-fg-muted hover:text-fg",
       )}
     >

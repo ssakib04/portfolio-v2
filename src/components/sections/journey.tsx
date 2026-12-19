@@ -76,7 +76,7 @@ export function WorkSection() {
                   )}
                 >
                   <div data-plate-inner className="absolute inset-0 transition-[filter] duration-700 group-hover/plate:brightness-110">
-                    <ProjectArt project={project} sizes="(min-aspect-ratio: 11/10) 58vw, 92vw" eager={i === 0} />
+                    <ProjectArt project={project} sizes="(min-width: 1024px) and (min-aspect-ratio: 11/10) 58vw, 92vw" eager={i === 0} />
                   </div>
                   <span className="eyebrow absolute top-4 left-4 rounded-full bg-bg/70 px-3 py-1.5 backdrop-blur">{artLabel(project)}</span>
                 </Link>
@@ -107,14 +107,14 @@ export function WorkSection() {
                   </ul>
                 )}
                 {project.stack && <p className="eyebrow">{project.stack.join("  /  ")}</p>}
-                <Link href={`/work/${project.slug}`} prefetch className="group flex w-fit items-center gap-3 rounded-full border border-line-strong px-5 py-2.5 text-caption text-fg transition-colors duration-500 hover:border-fg-muted">
+                <Link href={`/work/${project.slug}`} prefetch className="group flex w-fit max-w-full items-center gap-3 rounded-full border border-line-strong px-5 py-2.5 text-caption text-fg transition-colors duration-500 hover:border-fg-muted max-lg:min-h-11">
                   <RollText>{project.confidential ? "Read the brief" : "Read the case study"}</RollText>
                   <Arrow />
                 </Link>
                 {project.links?.map((link) => (
-                  <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2 text-caption text-fg">
-                    <RollText>{link.label}</RollText>
-                    <Arrow direction="up-right" />
+                  <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="group flex w-fit max-w-full items-center gap-2 text-caption text-fg max-lg:min-h-11">
+                    <RollText className="touch-wrap">{link.label}</RollText>
+                    <Arrow direction="up-right" className="shrink-0" />
                   </a>
                 ))}
               </div>
@@ -203,20 +203,21 @@ export function ContactSection() {
 
   return (
     <section ref={section} id="contact" aria-label="Contact" className="relative h-[170svh]">
-      <div className="px-gutter sticky top-0 flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-8">
+      <div className="pin-screen px-gutter sticky top-0 flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-8 max-lg:justify-start max-lg:pb-[max(2rem,env(safe-area-inset-bottom))]">
         <ChapterHeading id="contact" label="Contact" />
-        <div className="space-y-10">
+        <div data-contact-stage-slot aria-hidden className="hidden w-full shrink-0 max-lg:mt-3 max-lg:block max-lg:h-[min(24svh,13rem)]" />
+        <div className="space-y-10 max-lg:mt-8">
           <Reveal as="h2" className="text-display max-w-[13ch] text-silver">
             Let&rsquo;s build something that <span className="font-serif text-fg italic">matters.</span>
           </Reveal>
-          <a href={`mailto:${site.contact.email}`} className="group flex w-fit max-w-full items-center gap-3 text-[clamp(1.25rem,0.6rem+3.4vw,var(--text-title))] text-fg sm:gap-4">
+          <a href={`mailto:${site.contact.email}`} className="group flex w-fit max-w-full items-center gap-3 text-[clamp(1.25rem,0.6rem+3.4vw,var(--text-title))] text-fg max-lg:-my-1 max-lg:py-1 sm:gap-4">
             <RollText>{site.contact.email}</RollText>
-            <Arrow direction="up-right" className="text-accent" />
+            <Arrow direction="up-right" className="shrink-0 text-accent" />
           </a>
-          <ul className="flex flex-wrap gap-8">
+          <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {site.contact.profiles.map((profile) => (
               <li key={profile.label}>
-                <a href={profile.href} target="_blank" rel="noreferrer" className="group eyebrow flex items-center gap-2 text-fg-muted hover:text-fg">
+                <a href={profile.href} target="_blank" rel="noreferrer" className="group eyebrow flex items-center gap-2 text-fg-muted hover:text-fg max-lg:-my-3 max-lg:py-3">
                   <RollText>{profile.label}</RollText>
                   <Arrow direction="up-right" />
                 </a>
@@ -224,11 +225,11 @@ export function ContactSection() {
             ))}
           </ul>
         </div>
-        <div data-launcher-clear className="flex items-center justify-between border-t border-line pt-4">
+        <div data-launcher-clear className="flex items-center justify-between border-t border-line pt-4 max-lg:mt-auto">
           <p className="eyebrow">
             © {site.year} {site.name}
           </p>
-          <button type="button" onClick={() => scrollToTarget(0)} className="group eyebrow flex items-center gap-2 text-fg-muted hover:text-fg">
+          <button type="button" onClick={() => scrollToTarget(0)} className="group eyebrow flex items-center gap-2 text-fg-muted hover:text-fg max-lg:-my-3 max-lg:py-3">
             <RollText>Back to top</RollText>
             <Arrow direction="up" />
           </button>

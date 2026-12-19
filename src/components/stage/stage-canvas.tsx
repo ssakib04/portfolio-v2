@@ -21,9 +21,12 @@ type StageCanvasProps = {
  * weighs on the initial page load.
  */
 export default function StageCanvas({ tier, reducedMotion, onReady, onFail }: StageCanvasProps) {
+  // Full desktop stays at 1.75. Modest desktops stay at 1.25. Phones cap at 1.5
+  // so a Pixel-class device (DPR ~2.6) does not render at full resolution.
+  const dprCap = tier === "full" ? 1.75 : window.innerWidth < 1024 ? 1.5 : 1.25;
   return (
     <Canvas
-      dpr={[1, tier === "full" ? 1.75 : 1.25]}
+      dpr={[1, dprCap]}
       gl={{ antialias: true, alpha: false, stencil: false, powerPreference: "high-performance" }}
       camera={{ fov: STAGE_CAMERA.fov, near: 0.1, far: 40, position: [0, 0, STAGE_CAMERA.z] }}
       scene={{ environmentIntensity: 0.45 }}
@@ -57,14 +60,17 @@ function StageDriver({ reducedMotion, onReady }: { reducedMotion: boolean; onRea
   useEffect(() => {
     const apply = () => {
       const { active } = getStageFlags();
-      setFrameloop(!active ? "never" : reducedMotion ? "demand" : "always");
-      if (active) invalidate();
+      const running = active && !document.hidden;
+      setFrameloop(!running ? "never" : reducedMotion ? "demand" : "always");
+      if (running) invalidate();
     };
     apply();
     setRenderRequest(reducedMotion ? () => invalidate() : null);
     const unsubscribe = subscribeStage(apply);
+    document.addEventListener("visibilitychange", apply);
     return () => {
       unsubscribe();
+      document.removeEventListener("visibilitychange", apply);
       setRenderRequest(null);
     };
   }, [reducedMotion, setFrameloop, invalidate]);

@@ -88,7 +88,7 @@ export function MenuOverlay({ open, isHome, onClose }: { open: boolean; isHome: 
     >
       <div className="flex items-center justify-between border-b border-line py-5">
         <span className="eyebrow">Index</span>
-        <button data-menu-focus type="button" onClick={onClose} className="eyebrow text-fg">
+        <button data-menu-focus type="button" onClick={onClose} className="eyebrow -mr-2 min-h-11 px-2 text-fg">
           Close
         </button>
       </div>
@@ -100,7 +100,7 @@ export function MenuOverlay({ open, isHome, onClose }: { open: boolean; isHome: 
                 data-menu-item
                 href={isHome ? `#${item.id}` : `/#${item.id}`}
                 onClick={go(item.id)}
-                className="flex items-baseline gap-4 py-1 text-headline font-medium text-fg"
+                className="flex min-h-11 items-center gap-4 py-2 text-headline font-medium text-fg"
               >
                 <span className="eyebrow numeric text-accent">{chapterNumber(item.id)}</span>
                 {item.label}
@@ -109,7 +109,7 @@ export function MenuOverlay({ open, isHome, onClose }: { open: boolean; isHome: 
           ))}
         </ul>
       </nav>
-      <a href={`mailto:${site.contact.email}`} className="eyebrow flex items-center gap-2 text-fg-muted">
+      <a href={`mailto:${site.contact.email}`} className="eyebrow flex min-h-11 items-center gap-2 text-fg-muted">
         {site.contact.email} <Arrow direction="up-right" />
       </a>
     </div>

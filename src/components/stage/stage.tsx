@@ -8,7 +8,7 @@ import { useExperience } from "@/components/experience/experience-provider";
 import { cn } from "@/lib/cn";
 
 import { LatticePoster } from "./scenes/lattice-core/lattice-poster";
-import { getStageFlags, isSceneVisible, setStageReady, setStageRoute, stageState, subscribeStage } from "./stage-store";
+import { getStageFlags, isSceneVisible, setStageReady, setStageRoute, stageState, subscribeStage, type StageSlot } from "./stage-store";
 
 const StageCanvas = dynamic(() => import("./stage-canvas"), { ssr: false });
 
@@ -45,6 +45,46 @@ export function Stage() {
   useEffect(() => {
     setStageRoute(isHome);
   }, [isHome]);
+
+  // On phones the sculpture is seated in a DOM slot so it stays clear of the type.
+  // At 1024px and up the slots stay null and the desktop placement is unchanged.
+  useEffect(() => {
+    let frame = 0;
+    const read = (selector: string): StageSlot | null => {
+      const el = document.querySelector(selector);
+      if (!el) return null;
+      const rect = el.getBoundingClientRect();
+      if (rect.height < 48 || rect.top < -8 || rect.top > window.innerHeight * 0.55) return null;
+      const size = Math.min(rect.width, rect.height) * 0.84;
+      return { cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2, size };
+    };
+    const measure = () => {
+      if (window.innerWidth >= 1024) {
+        stageState.heroSlot = null;
+        stageState.contactSlot = null;
+        return;
+      }
+      stageState.heroSlot = read("[data-hero-stage-slot]");
+      stageState.contactSlot = read("[data-contact-stage-slot]");
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    schedule();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.documentElement);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule);
+      stageState.heroSlot = null;
+      stageState.contactSlot = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (showStill) setStageReady();

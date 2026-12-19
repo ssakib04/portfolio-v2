@@ -56,7 +56,12 @@ export function PhilosophySection() {
       });
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Short landscape phones stack the principles instead of pinning them, so this
+      // scrub (which hides the titles until their window) stays off there. Desktop
+      // widths keep the animation at every height.
+      mm.add(
+        "(prefers-reduced-motion: no-preference) and (min-width: 1024px), (prefers-reduced-motion: no-preference) and (max-width: 1023px) and (min-height: 521px)",
+        () => {
         const principles = q("[data-principle]");
         const ticks = q("[data-tick]");
         const tl = gsap.timeline({
@@ -98,11 +103,11 @@ export function PhilosophySection() {
       aria-label="Philosophy"
       className="relative motion-safe:h-[380svh]"
     >
-      <div className="px-gutter flex flex-col pt-[calc(var(--header-height)+0.25rem)] pb-10 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">
+      <div className="pin-screen px-gutter flex flex-col pt-[calc(var(--header-height)+0.25rem)] pb-10 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh max-lg:pb-24">
         {/* Legibility scrim over the dimmed sculpture */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-bg/80 via-bg/35 to-transparent"
+          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-bg/80 via-bg/35 to-transparent max-lg:via-bg/55"
         />
 
         <ChapterHeading id="philosophy" label="Philosophy" note="Principles" />
@@ -121,14 +126,14 @@ export function PhilosophySection() {
               <span
                 data-principle-numeral
                 aria-hidden
-                className="pointer-events-none absolute -top-4 right-0 font-serif text-[clamp(7rem,22vw,19rem)] leading-none text-fg/[0.045] italic select-none motion-reduce:hidden wide:right-[8%]"
+                className="pointer-events-none absolute -top-4 right-0 font-serif text-[clamp(7rem,22vw,19rem)] leading-none text-fg/[0.045] italic select-none motion-reduce:hidden max-lg:text-[clamp(4.5rem,26vw,8rem)] wide:right-[8%]"
               >
                 {principle.numeral}
               </span>
               <p data-principle-index className="eyebrow numeric text-accent">
                 {principle.numeral}.
               </p>
-              <div className="overflow-hidden pb-[0.08em]">
+              <div className="overflow-hidden pb-[0.08em] max-lg:pb-[0.2em]">
                 <h3 data-principle-title className="text-display max-w-[14ch] text-fg">
                   {principle.title}
                 </h3>
@@ -140,7 +145,7 @@ export function PhilosophySection() {
           ))}
         </div>
 
-        <ol aria-hidden className="mt-8 grid grid-cols-3 gap-3 motion-reduce:hidden">
+        <ol aria-hidden className="mt-8 grid grid-cols-3 gap-3 motion-reduce:hidden max-lg:gap-2">
           {philosophy.principles.map((principle) => (
             <li key={principle.numeral} className="space-y-3">
               <span className="relative block h-px overflow-hidden bg-line">

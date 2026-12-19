@@ -103,6 +103,33 @@ export function AskPanel({
 
   useEffect(() => () => abort.current?.abort(), []);
 
+  // Keep the composer above the on-screen keyboard. Desktop has no inset.
+  useEffect(() => {
+    if (!open) return;
+    const vv = window.visualViewport;
+    const el = panel.current;
+    if (!vv || !el) return;
+    const sync = () => {
+      if (window.innerWidth >= 1024) {
+        el.style.removeProperty("bottom");
+        el.style.removeProperty("height");
+        return;
+      }
+      const inset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      el.style.bottom = `${inset}px`;
+      el.style.height = "auto";
+    };
+    sync();
+    vv.addEventListener("resize", sync);
+    vv.addEventListener("scroll", sync);
+    return () => {
+      vv.removeEventListener("resize", sync);
+      vv.removeEventListener("scroll", sync);
+      el.style.removeProperty("bottom");
+      el.style.removeProperty("height");
+    };
+  }, [open]);
+
   // A question typed in the hero arrives with the open and is sent once. If an answer is still
   // streaming, it waits and goes as soon as that answer finishes.
   // Sent on the next tick and cancelled on cleanup, so it goes exactly once even when the
@@ -224,7 +251,7 @@ export function AskPanel({
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             Ask the portfolio
           </h2>
-          <button type="button" onClick={onClose} className="eyebrow text-fg-muted transition-colors hover:text-fg">
+          <button type="button" onClick={onClose} className="eyebrow text-fg-muted transition-colors hover:text-fg max-lg:-mr-2 max-lg:min-h-11 max-lg:px-2">
             Close
           </button>
         </div>
@@ -251,7 +278,7 @@ export function AskPanel({
                         type="button"
                         onClick={() => ask(s)}
                         disabled={offline}
-                        className="rounded-full border border-line-strong px-3.5 py-1.5 text-left text-caption text-fg-muted transition-colors hover:border-fg-muted hover:text-fg disabled:opacity-40"
+                        className="rounded-full border border-line-strong px-3.5 py-1.5 text-left text-caption text-fg-muted transition-colors hover:border-fg-muted hover:text-fg disabled:opacity-40 max-lg:min-h-11"
                       >
                         {s}
                       </button>
@@ -345,7 +372,7 @@ export function AskPanel({
               type="submit"
               disabled={busy || offline || !draft.trim()}
               aria-label="Send"
-              className="eyebrow shrink-0 text-fg transition-opacity disabled:opacity-30"
+              className="eyebrow shrink-0 text-fg transition-opacity disabled:opacity-30 max-lg:min-h-11 max-lg:px-2"
             >
               Send
             </button>

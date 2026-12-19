@@ -119,7 +119,7 @@ export function HeroSection() {
 
   return (
     <section ref={section} id="opening" aria-label="Opening" className="relative h-[230svh]">
-      <div className="px-gutter sticky top-0 isolate flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-6 wide:pb-5">
+      <div className="pin-screen px-gutter sticky top-0 isolate flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-6 max-lg:justify-start max-lg:pb-10 wide:pb-5">
         <HeroField />
         <div data-reveal data-hero-meta className="flex items-baseline justify-between border-t border-line pt-4">
           <p className="eyebrow">
@@ -131,9 +131,12 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div data-hero-content className="flex flex-col gap-6 wide:gap-7">
+        {/* A sized seat for the sculpture on small screens. Display:none from 1024px up, so the desktop flex layout is unchanged. */}
+        <div data-hero-stage-slot aria-hidden className="hidden w-full shrink-0 max-lg:mt-4 max-lg:block max-lg:h-[min(26svh,14.5rem)]" />
+
+        <div data-hero-content className="flex flex-col gap-6 max-lg:mt-8 max-lg:gap-5 wide:gap-7">
           <div className="space-y-4">
-            <p data-reveal data-hero-role className="eyebrow flex flex-wrap gap-x-3 gap-y-1 text-fg-muted">
+            <p data-reveal data-hero-role className="eyebrow flex flex-wrap gap-x-3 gap-y-1 text-fg-muted max-sm:flex-col max-sm:items-start max-sm:gap-y-2">
               <span className="text-fg">{role.title}</span>
               {role.focus.map((f) => (
                 <span key={f} className="flex items-center gap-3">
@@ -216,7 +219,7 @@ const NODES = [
  */
 function HeroField() {
   return (
-    <div aria-hidden data-hero-field className="hero-field -z-10 hidden wide:block">
+    <div aria-hidden data-hero-field className="hero-field -z-10 hidden wide:block max-lg:block">
       <div className="hero-field-dots" />
       <div className="hero-field-glow" />
       {PULSES.map((p) => (

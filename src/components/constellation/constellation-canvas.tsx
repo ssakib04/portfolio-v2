@@ -103,6 +103,7 @@ function Graph({ reducedMotion, labels }: { reducedMotion: boolean; labels: RefO
     return { mesh, hit, lines: { geometry: lineGeometry, material: lines } };
   }, [nodes, edges, index]);
   const meshRef = useRef<InstancedMesh>(null);
+  const hitRef = useRef<InstancedMesh>(null);
   const lineRef = useRef<LineSegments>(null);
   const lightRef = useRef<Float32Array>(null);
 
@@ -152,6 +153,17 @@ function Graph({ reducedMotion, labels }: { reducedMotion: boolean; labels: RefO
     mesh.instanceColor!.needsUpdate = true;
     mesh.instanceMatrix.needsUpdate = true;
 
+    // Fingers need a larger target than a mouse. Desktop hit size stays 0.16.
+    const hitMesh = hitRef.current;
+    if (hitMesh) {
+      const hitScale = state.size.width < 520 ? 0.34 : 0.16;
+      nodes.forEach((n, i) => {
+        scratch.m.compose(scratch.v.set(...n.position), scratch.q, scratch.s.set(hitScale, hitScale, hitScale));
+        hitMesh.setMatrixAt(i, scratch.m);
+      });
+      hitMesh.instanceMatrix.needsUpdate = true;
+    }
+
     const colors = lineSegments.geometry.getAttribute("color") as BufferAttribute;
     edges.forEach(([a, b], e) => {
       const ia = index.get(a)!;
@@ -179,8 +191,27 @@ function Graph({ reducedMotion, labels }: { reducedMotion: boolean; labels: RefO
         scratch.v.project(state.camera);
         const x = (scratch.v.x * 0.5 + 0.5) * width;
         const y = (-scratch.v.y * 0.5 + 0.5) * height;
-        const visible = named ? (named.has(n.id) ? 1 : 0) : n.kind === "skill" ? 0 : n.kind === "group" ? 0.7 : 0.85;
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        // Keep long names inside a narrow canvas, and stagger groups so they don't sit on each other.
+        let lx = x;
+        let ly = y;
+        if (width < 520) {
+          const half = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
+          lx = Math.min(width - half / 2 - 6, Math.max(half / 2 + 6, x));
+          if (!named && n.kind === "group") ly += i % 2 === 0 ? -10 : 12;
+        }
+        // A phone canvas is too narrow for every project name at rest. Groups stay
+        // labelled; project names appear once a node is selected. Desktop is unchanged.
+        const narrow = width < 520;
+        const visible = named
+          ? named.has(n.id)
+            ? 1
+            : 0
+          : n.kind === "skill" || (narrow && n.kind === "project")
+            ? 0
+            : n.kind === "group"
+              ? 0.7
+              : 0.85;
+        el.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
         el.style.opacity = String(behind && n.id !== active ? visible * 0.45 : visible);
       });
     }
@@ -200,15 +231,27 @@ function Graph({ reducedMotion, labels }: { reducedMotion: boolean; labels: RefO
       <lineSegments ref={lineRef} geometry={lines.geometry} material={lines.material} />
       <primitive ref={meshRef} object={mesh} />
       <primitive
+        ref={hitRef}
         object={hit}
-        onPointerMove={onMove}
-        onPointerOut={() => {
+        onPointerMove={(event: ThreeEvent<PointerEvent>) => {
+          if (event.pointerType === "touch") return;
+          onMove(event);
+        }}
+        onPointerOut={(event: ThreeEvent<PointerEvent>) => {
+          if (event.pointerType === "touch") return;
           setActiveNode(null);
           document.body.style.cursor = "";
         }}
         onClick={(event: ThreeEvent<MouseEvent>) => {
           const n = event.instanceId !== undefined ? nodes[event.instanceId] : undefined;
-          if (n?.href) router.push(n.href);
+          if (!n) return;
+          // A finger selects first, so the connections can be read. A second tap follows a project link.
+          const touch = "pointerType" in event && (event as ThreeEvent<PointerEvent>).pointerType === "touch";
+          if (touch && getActiveNode() !== n.id) {
+            setActiveNode(n.id);
+            return;
+          }
+          if (n.href) router.push(n.href);
         }}
       />
     </group>
@@ -220,11 +263,19 @@ function Driver({ visible, reducedMotion }: { visible: boolean; reducedMotion: b
   const setFrameloop = useThree((state) => state.setFrameloop);
   const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
-    setFrameloop(!visible ? "never" : reducedMotion ? "demand" : "always");
-    if (!visible) return;
-    invalidate();
+    const apply = () => {
+      const running = visible && !document.hidden;
+      setFrameloop(!running ? "never" : reducedMotion ? "demand" : "always");
+      if (running) invalidate();
+    };
+    apply();
+    document.addEventListener("visibilitychange", apply);
     // On-demand rendering still has to answer hover and focus.
-    return reducedMotion ? subscribe(() => invalidate()) : undefined;
+    const unsubscribe = reducedMotion ? subscribe(() => invalidate()) : undefined;
+    return () => {
+      document.removeEventListener("visibilitychange", apply);
+      unsubscribe?.();
+    };
   }, [visible, reducedMotion, setFrameloop, invalidate]);
   return null;
 }

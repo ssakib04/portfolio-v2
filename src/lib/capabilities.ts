@@ -2,8 +2,9 @@
  * Device capability tiers for the 3D stage.
  *
  * - full:   desktop-class devices, full-detail 3D.
- * - lite:   capable but constrained (tablets, modest hardware), reduced detail.
- * - static: phones, Save-Data, low-end or no WebGL2: a designed still instead.
+ * - lite:   phones, tablets and modest hardware: the same animated sculpture
+ *           at a lower segment count. Touch does not turn the animation off.
+ * - static: Save-Data, very low-end hardware, or no WebGL2: a designed still.
  */
 export type StageTier = "full" | "lite" | "static";
 
@@ -31,11 +32,9 @@ export function detectStageTier(): StageTier {
   if (!supportsWebGL2()) return "static";
 
   const coarse = window.matchMedia("(pointer: coarse)").matches;
-  const shortSide = Math.min(window.screen.width, window.screen.height);
   const cores = nav.hardwareConcurrency ?? 4;
   const memory = nav.deviceMemory ?? 4;
 
-  if (coarse && shortSide < 600) return "static"; // phones
   if (cores <= 2 || memory <= 2) return "static";
   if (coarse || cores < 6 || memory < 4) return "lite";
   return "full";

@@ -36,7 +36,7 @@ const entries: LabEntry[] = [
 ];
 
 const ROW =
-  "grid grid-cols-[5rem_1fr] gap-x-6 gap-y-1 px-6 py-6 wide:grid-cols-[6rem_1.4fr_1fr_1fr_9rem] wide:items-baseline";
+  "grid grid-cols-[5rem_1fr] gap-x-6 gap-y-1 px-6 py-6 max-lg:grid-cols-[4.5rem_minmax(0,1fr)] max-lg:gap-x-3 max-lg:px-4 wide:grid-cols-[6rem_1.4fr_1fr_1fr_9rem] wide:items-baseline";
 
 /* ── 05 — Laboratory ────────────────────────────────────────────────────── */
 
@@ -96,8 +96,8 @@ function LabRow({ entry }: { entry: LabEntry }) {
           entry.name
         )}
       </span>
-      <span className="col-start-2 font-mono text-caption text-fg-muted wide:col-start-auto">{entry.detail}</span>
-      <span className="eyebrow col-start-2 wide:col-start-auto">{entry.source}</span>
+      <span className="col-start-2 font-mono text-caption text-fg-muted max-lg:break-words wide:col-start-auto">{entry.detail}</span>
+      <span className="eyebrow col-start-2 max-lg:[overflow-wrap:anywhere] wide:col-start-auto">{entry.source}</span>
     </>
   );
 
@@ -139,7 +139,7 @@ function LabRow({ entry }: { entry: LabEntry }) {
               setMounted(true);
               setOpen((value) => !value);
             }}
-            className="group inline-flex items-center gap-2 rounded-full border border-accent/40 px-3.5 py-1.5 text-caption text-fg transition-colors duration-300 hover:border-accent"
+            className="group inline-flex items-center gap-2 rounded-full border border-accent/40 px-3.5 py-1.5 text-caption text-fg transition-colors duration-300 hover:border-accent max-lg:min-h-11"
           >
             <span aria-hidden className={cn("size-1.5 rounded-full bg-accent", !open && "motion-safe:animate-pulse")} />
             {open ? "Close" : "Run experiment"}

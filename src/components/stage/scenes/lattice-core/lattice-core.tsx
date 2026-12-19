@@ -4,7 +4,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { MathUtils, type DirectionalLight, type Group, type Mesh } from "three";
 
-import { HERO_SCULPTURE, STAGE_CAMERA, WIDE_ASPECT } from "../../stage-config";
+import { HERO_SCULPTURE, isWideLayout, placementForSlot, STAGE_CAMERA } from "../../stage-config";
 import { getStageFlags, PRINCIPLE_WINDOWS, stageState } from "../../stage-store";
 import { Core, type CoreUniforms } from "./core";
 import { buildLattice, LATTICE_POSE, OUTER_RADIUS, type LatticeDetail } from "./lattice-geometry";
@@ -39,7 +39,7 @@ function usePlacements() {
     const aspect = size.width / size.height;
     const height = 2 * STAGE_CAMERA.z * Math.tan(MathUtils.degToRad(STAGE_CAMERA.fov / 2));
     const width = height * aspect;
-    const wide = aspect >= WIDE_ASPECT;
+    const wide = isWideLayout(size.width, size.height);
     const unit = 2 * OUTER_RADIUS;
 
     // Kept in step with heroSculptureCircle(), which the hero's chat composer uses to stay clear.
@@ -49,8 +49,14 @@ function usePlacements() {
           y: 0,
           scale: Math.min(height * HERO_SCULPTURE.wideHeight, width * HERO_SCULPTURE.wideWidth) / unit,
         }
-      : { x: 0, y: height * 0.08, scale: Math.min(width * 0.92, height * 0.6) / unit };
-    const philosophy: Placement = { x: wide ? width * 0.08 : 0, y: 0, scale: hero.scale * 1.15 };
+      : size.width < 1024
+        ? { x: 0, y: height * 0.16, scale: Math.min(width * 0.7, height * 0.4) / unit }
+        : { x: 0, y: height * 0.08, scale: Math.min(width * 0.92, height * 0.6) / unit };
+    const philosophy: Placement = wide
+      ? { x: width * 0.08, y: 0, scale: hero.scale * 1.15 }
+      : size.width < 1024
+        ? { x: 0, y: height * 0.2, scale: Math.min(width * 0.62, height * 0.32) / unit }
+        : { x: 0, y: 0, scale: hero.scale * 1.15 };
     const contact: Placement = wide
       ? { x: width * 0.22, y: height * 0.04, scale: hero.scale * 0.8 }
       : { x: 0, y: height * 0.17, scale: hero.scale * 0.72 };
@@ -144,7 +150,21 @@ export function LatticeCore({ detail, reducedMotion }: { detail: LatticeDetail; 
     });
     const expand = easeInOutCubic(m.hero) * (1 - easeInOutCubic(reform)) * (1 - 0.55 * engineering);
 
-    const place = mix(mix(placements.hero, placements.philosophy, toPhilosophy), placements.contact, toContact);
+    const view = state.size;
+    let heroPlace = placements.hero;
+    let contactPlace = placements.contact;
+    // Below 1024px the sculpture sits in the DOM slot so it stays clear of the type.
+    // Desktop keeps the placements above, untouched.
+    if (view.width < 1024) {
+      const cam = state.camera.position;
+      if (stageState.heroSlot) {
+        heroPlace = placementForSlot(stageState.heroSlot, view.width, view.height, cam.x, cam.y, cam.z);
+      }
+      if (stageState.contactSlot) {
+        contactPlace = placementForSlot(stageState.contactSlot, view.width, view.height, cam.x, cam.y, cam.z);
+      }
+    }
+    const place = mix(mix(heroPlace, placements.philosophy, toPhilosophy), contactPlace, toContact);
     root.current.position.set(place.x, place.y, 0);
     root.current.scale.setScalar(place.scale);
 

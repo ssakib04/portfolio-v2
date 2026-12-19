@@ -143,8 +143,14 @@
   }
 }
 
-/* Wide (landscape) compositions vs. tall (portrait) ones. */
-@custom-variant wide (@media (min-aspect-ratio: 11/10));
+/*
+ * Wide (landscape) compositions vs. tall (portrait) ones.
+ * Also requires a desktop-width viewport. Below 1024px — phones in landscape,
+ * narrow windows — the stacked layout is used, so the side-by-side composition
+ * never gets crushed. At 1024px and up this matches the previous aspect-only
+ * query, so desktop is unchanged.
+ */
+@custom-variant wide (@media (min-aspect-ratio: 11/10) and (min-width: 1024px));
 
 /* Semantic tokens: reference these in components, not the primitives. */
 @theme inline {
