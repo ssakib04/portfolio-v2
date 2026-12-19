@@ -56,13 +56,13 @@ export function LabSection() {
       className="px-gutter relative bg-bg bg-[linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] bg-size-[64px_64px] pt-[calc(var(--header-height)+0.25rem)] pb-(--section-space)"
     >
       <ChapterHeading id="laboratory" label="Laboratory" note="Experiments · prototypes" />
-      <Reveal as="h2" className="text-display mt-14 font-serif text-fg italic">
+      <Reveal as="h2" className="text-display mt-14 font-serif text-fg italic max-lg:mt-10">
         Laboratory
       </Reveal>
       <p className="mt-6 max-w-[48ch] text-lead text-fg-muted">
         Small experiments and the ideas behind larger work. Some of them run here, in your browser.
       </p>
-      <ul className="mt-16 divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-bg/80 backdrop-blur">
+      <ul className="mt-16 divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-bg/80 backdrop-blur max-lg:mt-10">
         {entries.map((entry) => (
           <LabRow key={entry.id} entry={entry} />
         ))}
@@ -155,7 +155,7 @@ function LabRow({ entry }: { entry: LabEntry }) {
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="min-h-0 overflow-hidden" inert={!open}>
-          <div className="px-6 pt-2 pb-8">{mounted && <Playground name={entry.playground} />}</div>
+          <div className="px-6 pt-2 pb-8 max-lg:px-4">{mounted && <Playground name={entry.playground} />}</div>
         </div>
       </div>
     </li>

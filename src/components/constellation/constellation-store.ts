@@ -55,12 +55,17 @@ export function useNamedNodes() {
   return useSyncExternalStore(subscribe, getNamedNodes, () => null);
 }
 
-/** Props that make an element drive the constellation on hover and focus. */
+/** Props that make an element drive the constellation on hover, focus and tap. */
 export function activateProps(id: string) {
   return {
-    onPointerEnter: () => setActiveNode(id),
-    onPointerLeave: () => setActiveNode(null),
+    onPointerEnter: (event: { pointerType: string }) => {
+      if (event.pointerType === "mouse") setActiveNode(id);
+    },
+    onPointerLeave: (event: { pointerType: string }) => {
+      if (event.pointerType === "mouse") setActiveNode(null);
+    },
     onFocus: () => setActiveNode(id),
     onBlur: () => setActiveNode(null),
+    onClick: () => setActiveNode(id),
   };
 }

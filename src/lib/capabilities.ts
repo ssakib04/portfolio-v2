@@ -2,9 +2,10 @@
  * Device capability tiers for the 3D stage.
  *
  * - full:   desktop-class devices, full-detail 3D.
- * - lite:   phones, tablets and modest hardware: the same animated sculpture
- *           at a lower segment count. Touch does not turn the animation off.
+ * - lite:   tablets and modest hardware: the same animated sculpture
+ *           at a lower segment count.
  * - static: Save-Data, very low-end hardware, or no WebGL2: a designed still.
+ * Viewports under 1024px use the still regardless of this tier.
  */
 export type StageTier = "full" | "lite" | "static";
 

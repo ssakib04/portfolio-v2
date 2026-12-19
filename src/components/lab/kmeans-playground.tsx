@@ -223,7 +223,7 @@ export default function KMeansPlayground() {
       }
       controls={
         <>
-          <label htmlFor={sliderId} className="flex items-center gap-3 text-caption text-fg-muted">
+          <label htmlFor={sliderId} className="flex items-center gap-3 text-caption text-fg-muted max-lg:w-full">
             <span className="eyebrow">k</span>
             <input
               id={sliderId}
@@ -237,7 +237,7 @@ export default function KMeansPlayground() {
                 setRunning(false);
                 seedCentroids(next);
               }}
-              className="w-28 accent-(--color-accent)"
+              className="w-28 accent-(--color-accent) max-lg:min-w-0 max-lg:flex-1"
             />
             <span className="numeric w-3 font-mono text-fg">{k}</span>
           </label>

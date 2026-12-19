@@ -134,7 +134,7 @@ export default function DensityPlayground() {
       }
       controls={
         <>
-          <label htmlFor={epsId} className="flex items-center gap-3 text-caption text-fg-muted">
+          <label htmlFor={epsId} className="flex items-center gap-3 text-caption text-fg-muted max-lg:w-full">
             <span className="eyebrow">
               Radius <span className="normal-case">ε</span>
             </span>
@@ -146,11 +146,11 @@ export default function DensityPlayground() {
               step={0.005}
               value={eps}
               onChange={(event) => setEps(Number(event.target.value))}
-              className="w-28 accent-(--color-accent)"
+              className="w-28 accent-(--color-accent) max-lg:min-w-0 max-lg:flex-1"
             />
             <span className="numeric w-10 font-mono text-fg">{eps.toFixed(3)}</span>
           </label>
-          <label htmlFor={minId} className="flex items-center gap-3 text-caption text-fg-muted">
+          <label htmlFor={minId} className="flex items-center gap-3 text-caption text-fg-muted max-lg:w-full">
             <span className="eyebrow">Min. neighbours</span>
             <input
               id={minId}
@@ -159,7 +159,7 @@ export default function DensityPlayground() {
               max={12}
               value={minPoints}
               onChange={(event) => setMinPoints(Number(event.target.value))}
-              className="w-24 accent-(--color-accent)"
+              className="w-24 accent-(--color-accent) max-lg:min-w-0 max-lg:flex-1"
             />
             <span className="numeric w-5 font-mono text-fg">{minPoints}</span>
           </label>
