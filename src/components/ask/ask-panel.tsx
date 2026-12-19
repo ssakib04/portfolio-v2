@@ -244,7 +244,7 @@ export function AskPanel({
         aria-modal="true"
         aria-labelledby="ask-title"
         aria-hidden={!open}
-        className="invisible fixed inset-y-0 right-0 z-(--z-overlay) flex w-full flex-col border-l border-line bg-surface md:w-[min(30rem,100%)]"
+        className="invisible fixed inset-y-0 right-0 z-(--z-overlay) flex w-full flex-col border-l border-line bg-surface lg:w-[min(30rem,100%)]"
       >
         <div className="px-gutter flex h-(--header-height) shrink-0 items-center justify-between border-b border-line md:px-8">
           <h2 id="ask-title" className="eyebrow flex items-center gap-2.5 text-fg">

@@ -10,6 +10,7 @@ import { scrollToTarget } from "@/components/experience/smooth-scroll";
 import { getStageFlags, whenStageReady } from "@/components/stage/stage-store";
 import { RollText } from "@/components/ui/roll-text";
 import { chapterNumber, chapters, navChapters, site } from "@/config/site";
+import { cn } from "@/lib/cn";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 import { AskLauncher } from "@/components/ask/ask-launcher";
@@ -129,8 +130,8 @@ export function SiteHeader() {
           )}
         </p>
 
-        <div className="pointer-events-auto flex items-center gap-6 md:gap-9">
-          <nav aria-label="Primary" className="hidden md:block">
+        <div className="pointer-events-auto flex items-center gap-6 max-lg:gap-4 md:gap-9">
+          <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-7">
               {navChapters.map((item) => (
                 <li key={item.id} data-header-item data-reveal>
@@ -153,6 +154,28 @@ export function SiteHeader() {
           </nav>
 
           <button
+            type="button"
+            data-header-item
+            data-reveal
+            aria-expanded={ask.open}
+            aria-controls="ask-panel"
+            aria-label="Ask about my work"
+            onPointerEnter={preloadAsk}
+            onFocus={preloadAsk}
+            onClick={(event) => openAsk(event.currentTarget)}
+            className={cn(
+              "eyebrow hidden min-h-11 items-center gap-2 text-fg max-lg:inline-flex",
+              (ask.open || menuOpen) && "pointer-events-none opacity-0",
+            )}
+          >
+            <span aria-hidden className="relative flex size-1.5">
+              <span className="ask-ping absolute inset-0 rounded-full bg-accent" />
+              <span className="relative size-1.5 rounded-full bg-accent" />
+            </span>
+            Ask
+          </button>
+
+          <button
             ref={menuButton}
             type="button"
             data-header-item
@@ -160,7 +183,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="site-menu"
             onClick={() => setMenuOpen(true)}
-            className="group eyebrow flex min-h-11 items-center gap-3 text-fg max-lg:-my-2 max-lg:-mr-2 max-lg:py-3 max-lg:pr-2 md:hidden"
+            className="group eyebrow flex min-h-11 items-center gap-3 text-fg max-lg:-my-2 max-lg:-mr-2 max-lg:py-3 max-lg:pr-2 lg:hidden"
           >
             <RollText>Menu</RollText>
             <span aria-hidden className="flex flex-col gap-[3px]">

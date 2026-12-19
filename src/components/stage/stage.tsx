@@ -12,8 +12,6 @@ import { getStageFlags, isSceneVisible, setStageReady, setStageRoute, stageState
 
 const StageCanvas = dynamic(() => import("./stage-canvas"), { ssr: false });
 
-const readStageVisible = () => isSceneVisible("hero") || isSceneVisible("philosophy") || isSceneVisible("contact");
-
 /**
  * The persistent visual stage behind the homepage journey. Chooses between
  * the live WebGL sculpture and a designed still, based on the device tier.
@@ -29,7 +27,20 @@ export function Stage() {
   const [visitedHome, setVisitedHome] = useState(isHome);
   if (isHome && !visitedHome) setVisitedHome(true);
 
-  const visible = useSyncExternalStore(subscribeStage, readStageVisible, () => true);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023px)");
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  const visible = useSyncExternalStore(
+    subscribeStage,
+    () => isSceneVisible("hero") || isSceneVisible("contact") || (!narrow && isSceneVisible("philosophy")),
+    () => true,
+  );
   const posterDim = useSyncExternalStore(
     subscribeStage,
     () => (isSceneVisible("philosophy") && !isSceneVisible("hero") && !isSceneVisible("contact") ? 0.35 : 1),
@@ -39,8 +50,10 @@ export function Stage() {
   // Held behind the prologue so the poster's entrance plays as it lifts.
   const curtain = useSyncExternalStore(subscribeStage, () => getStageFlags().curtain, () => false);
 
-  const showStill = tier === "static" || failed;
-  const showCanvas = (tier === "full" || tier === "lite") && !failed && visitedHome;
+  // Phones keep the Lattice still: the same sculpture, without a WebGL loop
+  // or scroll-driven opening. Desktop tiers are unchanged.
+  const showStill = narrow || tier === "static" || failed;
+  const showCanvas = !narrow && (tier === "full" || tier === "lite") && !failed && visitedHome;
 
   useEffect(() => {
     setStageRoute(isHome);

@@ -84,7 +84,7 @@ export function MenuOverlay({ open, isHome, onClose }: { open: boolean; isHome: 
       aria-modal="true"
       aria-label="Menu"
       aria-hidden={!open}
-      className="px-gutter invisible fixed inset-0 z-(--z-overlay) flex flex-col bg-surface pt-(--header-height) pb-10 md:hidden"
+      className="px-gutter invisible fixed inset-0 z-(--z-overlay) flex flex-col bg-surface pt-(--header-height) pb-10 lg:hidden"
     >
       <div className="flex items-center justify-between border-b border-line py-5">
         <span className="eyebrow">Index</span>

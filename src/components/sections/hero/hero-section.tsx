@@ -50,7 +50,7 @@ export function HeroSection() {
       const mm = gsap.matchMedia();
       let cancelWait = () => {};
 
-      mm.add({ reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
+      mm.add({ reduce: "(prefers-reduced-motion: reduce)", desktop: "(min-width: 1024px)" }, (context) => {
         const revealed = q("[data-reveal]");
         if (context.conditions?.reduce) {
           gsap.set(revealed, { visibility: "visible" });
@@ -58,10 +58,13 @@ export function HeroSection() {
         }
 
         // Exit: as the core opens, the composition recedes into depth.
-        gsap
-          .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true } })
-          .to(content, { yPercent: -14, autoAlpha: 0.08, ease: "none", duration: 0.55 }, 0.45)
-          .to(q("[data-hero-field]"), { autoAlpha: 0, ease: "none", duration: 0.4 }, 0.4);
+        // Phones scroll naturally, so the type stays put.
+        if (context.conditions?.desktop) {
+          gsap
+            .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true } })
+            .to(content, { yPercent: -14, autoAlpha: 0.08, ease: "none", duration: 0.55 }, 0.45)
+            .to(q("[data-hero-field]"), { autoAlpha: 0, ease: "none", duration: 0.4 }, 0.4);
+        }
 
         const intro = () => {
           gsap.set(revealed, { visibility: "visible" });
@@ -118,8 +121,8 @@ export function HeroSection() {
   );
 
   return (
-    <section ref={section} id="opening" aria-label="Opening" className="relative h-[230svh]">
-      <div className="pin-screen px-gutter sticky top-0 isolate flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-6 max-lg:justify-start max-lg:pb-10 wide:pb-5">
+    <section ref={section} id="opening" aria-label="Opening" className="relative h-[230svh] max-lg:h-auto">
+      <div className="pin-screen px-gutter sticky top-0 isolate flex h-svh flex-col justify-between pt-[calc(var(--header-height)+0.25rem)] pb-6 max-lg:relative max-lg:h-auto max-lg:min-h-svh max-lg:justify-start max-lg:gap-0 max-lg:pb-10 wide:pb-5">
         <HeroField />
         <div data-reveal data-hero-meta className="flex items-baseline justify-between border-t border-line pt-4">
           <p className="eyebrow">
@@ -132,9 +135,9 @@ export function HeroSection() {
         </div>
 
         {/* A sized seat for the sculpture on small screens. Display:none from 1024px up, so the desktop flex layout is unchanged. */}
-        <div data-hero-stage-slot aria-hidden className="hidden w-full shrink-0 max-lg:mt-4 max-lg:block max-lg:h-[min(26svh,14.5rem)]" />
+        <div data-hero-stage-slot aria-hidden className="hidden w-full shrink-0 max-lg:mt-3 max-lg:block max-lg:h-[min(22svh,11.5rem)]" />
 
-        <div data-hero-content className="flex flex-col gap-6 max-lg:mt-8 max-lg:gap-5 wide:gap-7">
+        <div data-hero-content className="flex flex-col gap-6 max-lg:mt-6 max-lg:gap-5 wide:gap-7">
           <div className="space-y-4">
             <p data-reveal data-hero-role className="eyebrow flex flex-wrap gap-x-3 gap-y-1 text-fg-muted max-sm:flex-col max-sm:items-start max-sm:gap-y-2">
               <span className="text-fg">{role.title}</span>

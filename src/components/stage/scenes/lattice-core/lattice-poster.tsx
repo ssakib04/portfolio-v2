@@ -15,20 +15,24 @@ function useHeroSlotPlacement(poster: RefObject<HTMLDivElement | null>) {
     let frame = 0;
     const place = () => {
       if (window.innerWidth >= 1024) {
+        el.style.removeProperty("visibility");
         el.style.removeProperty("top");
         el.style.removeProperty("left");
         el.style.removeProperty("width");
         return;
       }
-      const slot = document.querySelector("[data-hero-stage-slot]");
-      const rect = slot?.getBoundingClientRect();
-      const inView = !!rect && rect.height > 48 && rect.bottom > 72 && rect.top < window.innerHeight * 0.92;
-      if (!inView || !rect) {
+      const slots = ["[data-hero-stage-slot]", "[data-contact-stage-slot]"]
+        .map((selector) => document.querySelector(selector)?.getBoundingClientRect())
+        .filter((rect): rect is DOMRect => !!rect && rect.height > 48 && rect.bottom > 72 && rect.top < window.innerHeight * 0.92);
+      const rect = slots[0];
+      if (!rect) {
+        el.style.visibility = "hidden";
         el.style.removeProperty("top");
         el.style.removeProperty("left");
         el.style.removeProperty("width");
         return;
       }
+      el.style.visibility = "visible";
       const size = Math.min(rect.width, rect.height, window.innerWidth - 28) * 0.94;
       el.style.top = `${rect.top + rect.height / 2}px`;
       el.style.left = `${rect.left + rect.width / 2}px`;
@@ -41,9 +45,8 @@ function useHeroSlotPlacement(poster: RefObject<HTMLDivElement | null>) {
     };
 
     schedule();
-    const slot = document.querySelector("[data-hero-stage-slot]");
     const observer = new ResizeObserver(schedule);
-    if (slot) observer.observe(slot);
+    document.querySelectorAll("[data-hero-stage-slot], [data-contact-stage-slot]").forEach((slot) => observer.observe(slot));
     observer.observe(document.documentElement);
     window.addEventListener("resize", schedule);
     window.addEventListener("scroll", schedule, { passive: true });

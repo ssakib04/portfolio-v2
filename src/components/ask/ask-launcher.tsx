@@ -56,7 +56,7 @@ export function AskLauncher({ visible, expanded, onIntent, onOpen }: Props) {
       onFocus={onIntent}
       onClick={(event) => onOpen(event.currentTarget)}
       className={cn(
-        "group fixed right-(--gutter) bottom-[clamp(1rem,3vh,2rem)] z-(--z-chrome) flex items-center gap-3 rounded-full border border-line-strong bg-surface/85 py-3 pr-5 pl-4 text-caption font-medium text-fg shadow-[0_10px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md max-lg:bottom-[max(1rem,env(safe-area-inset-bottom))] max-lg:min-h-11 max-lg:gap-2 max-lg:py-2.5 max-lg:pr-3.5 max-lg:pl-3",
+        "group fixed right-(--gutter) bottom-[clamp(1rem,3vh,2rem)] z-(--z-chrome) flex items-center gap-3 rounded-full border border-line-strong bg-surface/85 py-3 pr-5 pl-4 text-caption font-medium text-fg shadow-[0_10px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md max-lg:hidden",
         "transition-[opacity,translate,border-color] duration-500 ease-out-expo hover:border-fg-muted focus-visible:border-fg-muted",
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}
