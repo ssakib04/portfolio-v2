@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-
 import { Constellation } from "@/components/constellation/constellation";
 import { activateProps, setActiveNode, useActiveNode, useLitNodes } from "@/components/constellation/constellation-store";
+import { useEffect, useRef } from "react";
+
 import { useChapter } from "@/components/experience/chapter";
 import { Reveal } from "@/components/motion/reveal";
 import { Arrow } from "@/components/ui/roll-text";
@@ -34,6 +34,18 @@ function describe(id: string | null) {
 export function EngineeringSection() {
   const section = useRef<HTMLElement>(null);
   useChapter(section, "engineering");
+
+  // Touch has no hover-out. A tap outside the chips and the drawing clears the trace.
+  useEffect(() => {
+    const onUp = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") return;
+      const target = event.target as Element | null;
+      if (target?.closest("#engineering button, #engineering a, #engineering svg")) return;
+      setActiveNode(null);
+    };
+    window.addEventListener("pointerup", onUp);
+    return () => window.removeEventListener("pointerup", onUp);
+  }, []);
   const lit = useLitNodes();
   const active = useActiveNode();
   const state = (id: string) => (!lit ? "idle" : lit.has(id) ? "lit" : "dim");
@@ -136,7 +148,7 @@ export function EngineeringSection() {
             still whole while the last projects are in view. */}
         <div className="sticky top-(--header-height) z-10 -mx-(--gutter) order-first self-start border-b border-line bg-surface/95 px-(--gutter) pb-3 backdrop-blur wide:static wide:order-none wide:col-span-7 wide:mx-0 wide:-mb-[calc(var(--section-space)*0.8)] wide:self-stretch wide:border-0 wide:bg-transparent wide:px-0 wide:pb-0 wide:backdrop-blur-none">
           <div className="wide:sticky wide:top-[calc(var(--header-height)+1rem)]">
-            <Constellation className="h-[36svh] w-full max-lg:h-[min(20svh,10.5rem)] wide:h-[calc(100svh-var(--header-height)-6rem)]" />
+            <Constellation className="h-[36svh] w-full max-lg:h-[min(34svh,18rem)] wide:h-[calc(100svh-var(--header-height)-6rem)]" />
             <p aria-live="polite" className="mt-2 min-h-[2.6em] max-w-[56ch] font-mono text-micro text-fg-muted wide:mt-4 wide:min-h-[3em] wide:text-caption">
               {describe(active)}
             </p>

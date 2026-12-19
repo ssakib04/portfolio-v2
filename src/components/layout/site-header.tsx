@@ -81,10 +81,15 @@ export function SiteHeader() {
         ref={header}
         className="px-gutter pointer-events-none fixed inset-x-0 top-0 z-(--z-chrome) flex h-(--header-height) items-center justify-between"
       >
-        {/* Legibility scrim over the scene */}
+        {/* Legibility scrim over the scene. On phones the fade is not enough: scrolling
+            text shows through the name, so the bar itself is opaque below 1024px. */}
         <div
           aria-hidden
-          className="absolute inset-x-0 top-0 -z-10 h-[165%] bg-linear-to-b from-bg via-bg/75 to-transparent"
+          className="absolute inset-x-0 top-0 -z-10 h-[165%] bg-linear-to-b from-bg via-bg/75 to-transparent max-lg:hidden"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 -z-10 hidden h-full border-b border-line bg-bg/95 backdrop-blur-md max-lg:block"
         />
 
         <Link

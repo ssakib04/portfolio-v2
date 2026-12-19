@@ -219,7 +219,7 @@ const NODES = [
  */
 function HeroField() {
   return (
-    <div aria-hidden data-hero-field className="hero-field -z-10 hidden wide:block">
+    <div aria-hidden data-hero-field className="hero-field -z-10 hidden wide:block max-lg:block">
       <div className="hero-field-dots" />
       <div className="hero-field-glow" />
       {PULSES.map((p) => (

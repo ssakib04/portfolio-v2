@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useExperience } from "@/components/experience/experience-provider";
 import { constellation } from "@/content/constellation";
@@ -22,18 +22,9 @@ export function Constellation({ className }: { className?: string }) {
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
-  // One WebGL context on a phone: the Lattice Core. The constellation stays the
-  // SVG drawing below the `md` breakpoint. Desktop (and the tablet layout) is unchanged.
-  const narrow = useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia("(max-width: 767px)");
-      query.addEventListener("change", onChange);
-      return () => query.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia("(max-width: 767px)").matches,
-    () => false,
-  );
-  const use3D = tier !== "static" && !failed && !narrow;
+  // Phones get the same drifting, tappable constellation as desktop. The Lattice
+  // Core pauses while this section is on screen, so the two WebGL views do not run together.
+  const use3D = tier !== "static" && !failed;
 
   useEffect(() => {
     const el = box.current;
@@ -67,7 +58,7 @@ export function Constellation({ className }: { className?: string }) {
                 <span
                   className={cn(
                     "block -translate-x-1/2 translate-y-3 whitespace-nowrap",
-                    n.kind === "group" && "eyebrow text-fg",
+                    n.kind === "group" && "eyebrow text-fg max-lg:text-[0.625rem] max-lg:tracking-wide",
                     n.kind === "project" && "text-caption text-fg",
                     n.kind === "skill" && "font-mono text-micro text-fg-muted",
                   )}

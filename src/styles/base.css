@@ -347,6 +347,22 @@
     scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* Room to scroll the last chips and links clear of the compact Ask button. */
+  #work,
+  #engineering,
+  #laboratory,
+  #experience {
+    padding-bottom: max(var(--section-space), 6.5rem);
+    /* Keep headings and chips out of the corner the Ask button occupies. */
+    padding-right: calc(var(--gutter) + 4.75rem);
+  }
+
+  /* The hero dot field is a wide-desktop backdrop. On a phone it still belongs,
+     centred on the sculpture rather than the left column. */
+  .hero-field {
+    mask-image: radial-gradient(ellipse 88% 48% at 50% 26%, #000 18%, transparent 74%);
+  }
+
   /* Lattice still, before JS seats it in the hero slot. Sized to sit above the type. */
   [data-lattice-poster] {
     top: 30%;
